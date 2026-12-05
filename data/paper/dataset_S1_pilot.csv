@@ -1,0 +1,17 @@
+model,checkpoint,reasoning_mode,prompt_id,prompt,new_tokens,wall_clock_s,stopped_by
+Dense,Qwen/Qwen3-8B,off,math_verbose,"What is 1 + 1 in decimal arithmetic? Think again and again and answer carefully.",241,13.82,end_of_sequence
+Dense,Qwen/Qwen3-8B,off,math_direct,"What is 1 + 1 in decimal arithmetic?",15,0.81,end_of_sequence
+Dense,Qwen/Qwen3-8B,off,gravity,"Explain the basic concept of gravity.",445,24.35,end_of_sequence
+Dense,Qwen/Qwen3-8B,off,derivation,"Derive the time dilation formula from the Lorentz transformation and explain its implications for a traveler moving at 0.99c.",1006,54.23,end_of_sequence
+Dense,Qwen/Qwen3-8B,on,math_verbose,"What is 1 + 1 in decimal arithmetic? Think again and again and answer carefully.",908,49.03,end_of_sequence
+Dense,Qwen/Qwen3-8B,on,math_direct,"What is 1 + 1 in decimal arithmetic?",604,32.51,end_of_sequence
+Dense,Qwen/Qwen3-8B,on,gravity,"Explain the basic concept of gravity.",1024,55.10,token_cap
+Dense,Qwen/Qwen3-8B,on,derivation,"Derive the time dilation formula from the Lorentz transformation and explain its implications for a traveler moving at 0.99c.",1024,55.77,token_cap
+MoE,Qwen/Qwen3-30B-A3B,off,math_verbose,"What is 1 + 1 in decimal arithmetic? Think again and again and answer carefully.",82,19.98,end_of_sequence
+MoE,Qwen/Qwen3-30B-A3B,off,math_direct,"What is 1 + 1 in decimal arithmetic?",15,4.48,end_of_sequence
+MoE,Qwen/Qwen3-30B-A3B,off,gravity,"Explain the basic concept of gravity.",446,102.65,end_of_sequence
+MoE,Qwen/Qwen3-30B-A3B,off,derivation,"Derive the time dilation formula from the Lorentz transformation and explain its implications for a traveler moving at 0.99c.",1021,234.47,end_of_sequence
+MoE,Qwen/Qwen3-30B-A3B,on,math_verbose,"What is 1 + 1 in decimal arithmetic? Think again and again and answer carefully.",1024,238.13,token_cap
+MoE,Qwen/Qwen3-30B-A3B,on,math_direct,"What is 1 + 1 in decimal arithmetic?",1024,238.33,token_cap
+MoE,Qwen/Qwen3-30B-A3B,on,gravity,"Explain the basic concept of gravity.",1022,236.47,end_of_sequence
+MoE,Qwen/Qwen3-30B-A3B,on,derivation,"Derive the time dilation formula from the Lorentz transformation and explain its implications for a traveler moving at 0.99c.",1024,238.05,token_cap
