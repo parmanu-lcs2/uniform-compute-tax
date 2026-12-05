@@ -1,7 +1,7 @@
 # Reasoning language models pay a uniform compute tax on easy questions
 
 Code and data for the PNAS Brief Report *Reasoning language models pay a uniform compute
-tax on easy questions* (Sengupta, Ghosh, Ananthanarayanan and Chakraborty). The repository
+tax on easy questions*. The repository
 contains exactly the experiments shown in the paper:
 
 | Paper | What it shows | Code | Output |
