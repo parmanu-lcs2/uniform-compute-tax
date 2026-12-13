@@ -116,7 +116,7 @@ If you use this code or data, please cite the paper:
 ```bibtex
 @article{sengupta2026uniform,
   title   = {Reasoning language models pay a uniform compute tax on easy questions},
-  author  = {Sengupta, Ayan and Ghosh, Sudipto and Ananthanarayanan, Samhruth and Chakraborty, Tanmoy},
+  author  = {Sengupta, Ayan and Chakraborty, Tanmoy},
   journal = {Proceedings of the National Academy of Sciences},
   year    = {2026},
   note    = {Brief Report, under review}
@@ -128,10 +128,10 @@ To cite the code itself:
 ```bibtex
 @software{sengupta2026uniform_code,
   title   = {uniform-compute-tax: Code and data for ``Reasoning language models pay a uniform compute tax on easy questions''},
-  author  = {Sengupta, Ayan and Ghosh, Sudipto and Ananthanarayanan, Samhruth and Chakraborty, Tanmoy},
+  author  = {Sengupta, Ayan and Chakraborty, Tanmoy},
   year    = {2026},
   version = {1.0.0},
-  url     = {https://github.com/<owner>/uniform-compute-tax}
+  url     = {https://github.com/parmanu-lcs2/uniform-compute-tax}
 }
 ```
 
