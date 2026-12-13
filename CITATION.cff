@@ -7,10 +7,6 @@ license: MIT
 authors:
   - family-names: Sengupta
     given-names: Ayan
-  - family-names: Ghosh
-    given-names: Sudipto
-  - family-names: Ananthanarayanan
-    given-names: Samhruth
   - family-names: Chakraborty
     given-names: Tanmoy
 preferred-citation:
@@ -19,10 +15,6 @@ preferred-citation:
   authors:
     - family-names: Sengupta
       given-names: Ayan
-    - family-names: Ghosh
-      given-names: Sudipto
-    - family-names: Ananthanarayanan
-      given-names: Samhruth
     - family-names: Chakraborty
       given-names: Tanmoy
   journal: "Proceedings of the National Academy of Sciences"
