@@ -1,3 +1,2 @@
-"""Code for the paper on the uniform compute tax in language models."""
-
-__version__ = "1.0.0"
+"""Code for "The uniform compute tax: reasoning models overspend even on easy questions"."""
+__version__ = "2.0.0"

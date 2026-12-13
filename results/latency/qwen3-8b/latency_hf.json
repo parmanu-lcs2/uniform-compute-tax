@@ -1,0 +1,14 @@
+{
+  "model": "qwen3-8b",
+  "natural_1plus1_batch1": {
+    "mean_s": 0.8666691691963934,
+    "sd_s": 0.11709958849618243,
+    "mean_out_tokens": 15.0
+  },
+  "decode256_batch1": {
+    "mean_s": 15.449558644811622,
+    "sd_s": 0.7064994740602638,
+    "mean_out_tokens": 256.0,
+    "ms_per_step": 60.3498384562954
+  }
+}

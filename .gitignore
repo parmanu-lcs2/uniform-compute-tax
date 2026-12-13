@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Large or regenerable outputs
+pruned/
+results/smoke/
+results/probes/hidden_*.npz
+*.log
+
+# Never commit credentials
+.env
+.env.*
+*.key

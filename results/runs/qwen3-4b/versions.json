@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.5.4",
+  "vllm": "0.19.1",
+  "sklearn": "1.9.1",
+  "datasets": "5.2.0",
+  "math_verify": "unknown",
+  "numpy": "2.2.6",
+  "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB\nNVIDIA A100 80GB PCIe, 81920 MiB",
+  "model": "Qwen/Qwen3-4B",
+  "args": {
+    "model": "qwen3-4b",
+    "out": "/home2/ayan/Downscaling/uct_results",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "configs": [
+      "off",
+      "budget1024",
+      "budget4096",
+      "on"
+    ],
+    "cap_on": 32768,
+    "cap_off": 8192,
+    "answer_cap": 2048,
+    "max_model_len": 40960,
+    "gpu_gb": null,
+    "limit": 0
+  }
+}

@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below."
-title: "uniform-compute-tax: Code and data for 'Reasoning language models pay a uniform compute tax on easy questions'"
+title: "uniform-compute-tax"
 type: software
-version: 1.0.0
+version: 2.0.0
 license: MIT
+repository-code: "https://github.com/parmanu-lcs2/uniform-compute-tax"
 authors:
   - family-names: Sengupta
     given-names: Ayan
@@ -11,7 +12,7 @@ authors:
     given-names: Tanmoy
 preferred-citation:
   type: article
-  title: "Reasoning language models pay a uniform compute tax on easy questions"
+  title: "The uniform compute tax: reasoning models overspend even on easy questions"
   authors:
     - family-names: Sengupta
       given-names: Ayan

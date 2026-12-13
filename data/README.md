@@ -1,53 +1,49 @@
-# Data
+# Datasets S1–S3
 
-`paper/` holds the values plotted in the paper. They are the supporting datasets of the
-SI Appendix, under the same file names.
+The supporting datasets of the SI Appendix, built from `results/` by `notebooks/paper_figures.ipynb`.
+All plotted values in the paper come from these files.
 
-## Dataset S1: `paper/dataset_S1_pilot.csv` (Fig. 1)
+## Dataset S1: `dataset_S1_benchmark.csv` (Fig. 1)
 
-One row per pilot run (16 rows: 2 models x 2 reasoning modes x 4 prompts, one sampled run each).
-
-| Column | Meaning |
-|---|---|
-| `model` | `Dense` or `MoE` |
-| `checkpoint` | Hugging Face model ID (`Qwen/Qwen3-8B`, `Qwen/Qwen3-30B-A3B`) |
-| `reasoning_mode` | `off` or `on` (`enable_thinking` in the chat template) |
-| `prompt_id` | `math_direct`, `math_verbose`, `gravity` or `derivation` |
-| `prompt` | Prompt text, verbatim |
-| `new_tokens` | Generated tokens, including reasoning tokens |
-| `wall_clock_s` | Wall-clock time of the generation call, seconds |
-| `stopped_by` | `end_of_sequence` or `token_cap` (1,024 new tokens) |
-
-## Dataset S2: `paper/dataset_S2_probes.csv` (Fig. 2 A and B)
-
-One row per model, probe target and layer. Layer 0 is the embedding output. Values are held-out
-scores on a random 20% split, as printed by the original probing notebook (two decimals).
+One row per generation: 720 questions × 3 models × 4 configurations × 3 seeds = 25,920 rows.
 
 | Column | Meaning |
 |---|---|
-| `probe` | `linear_equation` or `domain` |
-| `model` | `Qwen3-8B`, `Qwen2.5-7B-Instruct`, `Qwen2.5-3B-Instruct` (linear equations; the 3B run is reported in the SI, not plotted) or `Qwen3-8B`, `Qwen3-4B` (domain) |
-| `target_or_task` | `C_minus_B` or `x` (linear equations); `PTB_vs_Alpaca` (domain) |
-| `metric` | `R2_heldout` or `accuracy_heldout` |
-| `layer` | Layer index |
-| `value` | Score |
+| `model` | `qwen3-4b`, `qwen3-8b` or `qwen3-30b-a3b` |
+| `config` | `off` (reasoning off), `on` (reasoning on), `budget1024`, `budget4096` (thinking budget in tokens) |
+| `seed` | 0, 1 or 2 |
+| `rid` | question identifier: `s1_<ID>` for S1-Bench, `m500_<index>` for MATH-500 |
+| `source` | `s1bench` or `math500` |
+| `group` | `S1` (S1-Bench) or `L1`–`L5` (MATH difficulty level) |
+| `prompt_tokens`, `gen_tokens`, `think_tokens` | tokens in the prompt, generated in total (reasoning included), and in the reasoning part |
+| `completed` | the run ended on its own rather than at the token limit |
+| `budget_hit` | the thinking budget was reached (budget configurations only) |
+| `correct_rule` | grade by Math-Verify (MATH) or string matching (S1-Bench) |
+| `correct_judge` | grade by Qwen3-30B-A3B (S1-Bench only) |
+| `correct` | grade used in the paper: the judge's for S1-Bench, Math-Verify's for MATH |
+| `weights` | `bf16`, or `fp8` for Qwen3-30B-A3B |
 
-## Dataset S3: `paper/dataset_S3_timing.csv` (Fig. 2C)
+## Dataset S2: `dataset_S2_difficulty_probes.csv`, `dataset_S2_leave_subject_out.csv` (Fig. 2A)
 
-One row per expert depth and timing setting. The first three rows are the measurements plotted
-in the paper (A100, batch 32, 256 tokens, 10 warm-up and 100 timed runs); the last three are a
-batch-1 check from the training notebook, whose times were printed to 0.1 ms.
+`dataset_S2_difficulty_probes.csv`: one row per target, pooling (`last` prompt token or `mean` over
+prompt tokens) and predictor (`layer <k>`, or a baseline: `prompt length`, `MATH level`,
+`MATH level + subject`, `TF-IDF of the problem text`). `score` is the 5-fold cross-validated AUROC
+(binary targets) or Spearman correlation (`log thinking tokens`), as named in `metric`; `control` is
+the same probe trained on permuted labels and `selectivity` = `score` − `control`; `within_L1` to
+`within_L5` score the out-of-fold predictions within one MATH level.
 
-| Column | Meaning |
-|---|---|
-| `setting` | Hardware and timing protocol |
-| `expert_layers` | Number of transformer blocks in the expert (3, 4 or 5) |
-| `expert_ms_mean`, `expert_ms_sd` | Mean and standard deviation of forward-pass time, ms |
-| `dense12_ms_mean` | Mean forward-pass time of the 12-layer model, ms |
-| `measured_speedup` | `dense12_ms_mean / expert_ms_mean` |
-| `layer_count_prediction` | `12 / expert_layers` |
-| `share_of_prediction` | `measured_speedup / layer_count_prediction` |
+`dataset_S2_leave_subject_out.csv`: the best layer's probe trained on six MATH subjects and scored on
+the seventh (`held_out_subject`).
 
-The experiment scripts in `src/uct/` write files with the same columns to `results/`
-(`uct.pilot` writes `checkpoint` and `run` columns instead of `model`; the figure notebook
-accepts both).
+## Dataset S3: `dataset_S3_shallow_quality.csv`, `dataset_S3_timing.csv` (Fig. 2 B–D)
+
+`dataset_S3_shallow_quality.csv`: one row per question and Qwen3-8B variant: `config` (`full`, or
+`drop4`, `drop8`, `drop12` layers removed), `n_layers`, and the same grade columns as Dataset S1
+(reasoning off, greedy, one run).
+
+`dataset_S3_timing.csv`: one row per timing. `experiment` is one of
+`forward_32x256_transformers` (forward pass of 32 sequences of 256 tokens; configs `full`, `drop*`
+and `router<k>` = the first k layers only), `decode_step_batch1` / `decode_step_batch32` (vLLM,
+milliseconds per decoding step), and the vLLM or Transformers latency measurements
+`natural_1plus1_batch1_s` (the answer to "1 + 1"), `decode256_batch*_s` / `_ms_per_step` and
+`prefill_32x256_s`. `value` and `sd` are the mean and standard deviation in `unit`.

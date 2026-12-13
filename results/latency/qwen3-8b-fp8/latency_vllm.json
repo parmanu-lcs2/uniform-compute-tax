@@ -1,0 +1,25 @@
+{
+  "model": "qwen3-8b-fp8",
+  "natural_1plus1_batch1": {
+    "mean_s": 0.13490659856470302,
+    "sd_s": 0.004918355252573854,
+    "mean_out_tokens": 15.0
+  },
+  "decode256_batch1": {
+    "mean_s": 2.024671485705767,
+    "sd_s": 0.050495712820027135,
+    "mean_out_tokens": 256.0,
+    "ms_per_step": 7.908872991038152
+  },
+  "decode256_batch32": {
+    "mean_s": 3.9406799526070246,
+    "sd_s": 0.6164657129135688,
+    "mean_out_tokens": 8192.0,
+    "ms_per_step": 15.39328106487119
+  },
+  "prefill_32x256": {
+    "mean_s": 1.7800580947019626,
+    "sd_s": 0.007859011603029806,
+    "mean_out_tokens": 32.0
+  }
+}

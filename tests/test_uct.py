@@ -1,77 +1,50 @@
-"""Fast checks that run on CPU without downloading any model or dataset."""
-
+"""Fast CPU checks of grading, token bookkeeping and the probe pipeline (no downloads, no GPU)."""
 import numpy as np
-import torch
-from transformers import LlamaConfig, LlamaForCausalLM
+import pandas as pd
+import pytest
 
-from uct.pilot import PROMPTS, stop_reason
-from uct.probes import layer_activations, linear_equation_prompts, split_indices
-from uct.timing import StackModel, run, time_forward
+from uct.common import grade_math, grade_s1, last_boxed, split_on_think_end
 
 
-def test_prompts_match_paper():
-    assert list(PROMPTS) == ["math_direct", "math_verbose", "gravity", "derivation"]
-    assert PROMPTS["math_direct"] == "What is 1 + 1 in decimal arithmetic?"
+def test_last_boxed_nested():
+    assert last_boxed(r"so \boxed{\frac{1}{2}} and finally \boxed{3}") == "3"
+    assert last_boxed(r"\boxed{\left( 3, \frac{\pi}{2} \right)}") == r"\left( 3, \frac{\pi}{2} \right)"
+    assert last_boxed("no box") is None
 
 
-def test_stop_reason():
-    assert stop_reason([5, 7, 2], eos_ids={2}, max_new_tokens=3) == "end_of_sequence"
-    assert stop_reason([5, 7, 9], eos_ids={2}, max_new_tokens=3) == "token_cap"
+def test_grade_math_equivalence():
+    assert grade_math(r"The answer is \boxed{\frac{1}{2}}.", "0.5")
+    assert grade_math(r"\boxed{(3,\pi/2)}", r"\left( 3, \frac{\pi}{2} \right)")
+    assert not grade_math(r"\boxed{3}", "2")
+    assert not grade_math("2", "2")          # an answer must be boxed
 
 
-def test_linear_equation_prompts_are_consistent():
-    prompts, c_minus_b, x = linear_equation_prompts(200, np.random.default_rng(0))
-    assert len(prompts) == 200
-    for p, cb, xi in zip(prompts, c_minus_b, x):
-        a, rest = p.removeprefix("Solve for x: ").split("x + ")
-        b, c = rest.removesuffix(". Answer: ").split(" = ")
-        assert int(c) - int(b) == cb and int(a) * xi == cb
-        assert 1 <= xi <= 9 and 2 <= int(a) <= 5 and 1 <= int(b) <= 19
+@pytest.mark.parametrize("answer,gold,ok", [
+    ("1 + 1 = **2**.", "2", True),
+    ("The answer is 2.5", "2", False),
+    ("It is 60 minutes.", "60", True),
+    ("Spanish", "spanish", True),
+    ("12", "2", False),
+])
+def test_grade_s1_rule(answer, gold, ok):
+    assert grade_s1(answer, gold) == ok
 
 
-def test_dedup_split_has_no_shared_prompts():
-    prompts, _, _ = linear_equation_prompts(500, np.random.default_rng(1))
-    train, test = split_indices(len(prompts), groups=prompts, dedup=True)
-    assert not {prompts[i] for i in train} & {prompts[i] for i in test}
-    train, test = split_indices(len(prompts))
-    assert len(test) == 100 and len(train) == 400
+def test_split_on_think_end():
+    assert split_on_think_end([1, 2, 9, 3, 4], 9) == (3, [3, 4])
+    assert split_on_think_end([1, 2, 3], 9) == (3, [])          # no end of thinking: all reasoning
 
 
-class _Tok:
-    """Minimal tokenizer stand-in with right padding."""
-
-    def __call__(self, texts, return_tensors, padding, truncation, max_length=None):
-        ids = [[3 + (ord(ch) % 50) for ch in t][: max_length or 999] for t in texts]
-        n = max(len(i) for i in ids)
-        input_ids = torch.tensor([i + [0] * (n - len(i)) for i in ids])
-        mask = torch.tensor([[1] * len(i) + [0] * (n - len(i)) for i in ids])
-
-        class Enc(dict):
-            def to(self, device):
-                return self
-
-            def __getattr__(self, k):
-                return self[k]
-
-        return Enc(input_ids=input_ids, attention_mask=mask)
-
-
-def test_layer_activations_shapes():
-    cfg = LlamaConfig(vocab_size=64, hidden_size=32, intermediate_size=64, num_hidden_layers=3,
-                      num_attention_heads=4, num_key_value_heads=4)
-    model = LlamaForCausalLM(cfg).eval()
-    texts = ["short", "a longer text here", "mid size"]
-    for pooling in ("last", "mean"):
-        layers = layer_activations(model, _Tok(), texts, torch.device("cpu"), pooling=pooling, batch_size=2)
-        assert len(layers) == 4 and layers[0].shape == (3, 32)
-
-
-def test_timing_model_and_rows():
-    model = StackModel(depth=2, vocab_size=100)
-    tokens = torch.randint(0, 100, (2, 16))
-    assert model(tokens).shape == (2, 16, 100)
-    assert len(time_forward(model, tokens, warmup=1, runs=3, device=torch.device("cpu"))) == 3
-    rows = run([1, 2], baseline_depth=4, batch_size=1, seq_len=8, warmup=1, runs=2,
-               causal=True, device=torch.device("cpu"), seed=0)
-    assert [r["expert_layers"] for r in rows] == [1, 2]
-    assert rows[0]["layer_count_prediction"] == 4.0
+def test_probe_pipeline_finds_signal():
+    from uct.probe_analysis import probe_target
+    rng = np.random.default_rng(0)
+    n, d = 400, 40
+    level = rng.integers(1, 6, n)
+    y = (level >= 4).astype(int)
+    H = rng.normal(size=(n, 1, d)).astype(np.float32)
+    H[:, 0, 0] += 3 * y                                           # a planted, linearly readable signal
+    meta = pd.DataFrame(dict(level=level, subject=rng.choice(["a", "b"], n), n_prompt_tokens=rng.integers(50, 300, n)))
+    text = [f"problem {i}" for i in range(n)]
+    r = probe_target(H, y, "clf", [4], meta, text)
+    probe = r[r.predictor == "layer 4"].iloc[0]
+    assert probe.score > 0.9 and abs(probe.control - 0.5) < 0.15

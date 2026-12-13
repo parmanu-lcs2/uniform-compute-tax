@@ -1,0 +1,29 @@
+layer,held_out_subject,score,target
+24,algebra,0.8634815918280486,"cheap path suffices (8B, reasoning off)"
+24,counting_and_probability,0.9160843373493976,"cheap path suffices (8B, reasoning off)"
+24,geometry,0.8885563315227433,"cheap path suffices (8B, reasoning off)"
+24,intermediate_algebra,0.7934936684936684,"cheap path suffices (8B, reasoning off)"
+24,number_theory,0.8818267018829343,"cheap path suffices (8B, reasoning off)"
+24,prealgebra,0.9209604607721046,"cheap path suffices (8B, reasoning off)"
+24,precalculus,0.8373541887592788,"cheap path suffices (8B, reasoning off)"
+24,algebra,0.8561711809841938,"smaller model suffices (4B, reasoning off)"
+24,counting_and_probability,0.8942914294506847,"smaller model suffices (4B, reasoning off)"
+24,geometry,0.894937865497076,"smaller model suffices (4B, reasoning off)"
+24,intermediate_algebra,0.7913929652923364,"smaller model suffices (4B, reasoning off)"
+24,number_theory,0.87475,"smaller model suffices (4B, reasoning off)"
+24,prealgebra,0.9151088567194803,"smaller model suffices (4B, reasoning off)"
+24,precalculus,0.8309901738473167,"smaller model suffices (4B, reasoning off)"
+20,algebra,0.6924518272530245,"log thinking tokens (8B, reasoning on)"
+20,counting_and_probability,0.8187879289976674,"log thinking tokens (8B, reasoning on)"
+20,geometry,0.8229221399570099,"log thinking tokens (8B, reasoning on)"
+20,intermediate_algebra,0.7571249911241784,"log thinking tokens (8B, reasoning on)"
+20,number_theory,0.7548251667816887,"log thinking tokens (8B, reasoning on)"
+20,prealgebra,0.7614070808649654,"log thinking tokens (8B, reasoning on)"
+20,precalculus,0.7626729795190333,"log thinking tokens (8B, reasoning on)"
+28,algebra,0.8171878891093562,MATH level 4-5 vs 1-2
+28,counting_and_probability,0.9066660188514236,MATH level 4-5 vs 1-2
+28,geometry,0.9305525922765097,MATH level 4-5 vs 1-2
+28,intermediate_algebra,0.8483790634588874,MATH level 4-5 vs 1-2
+28,number_theory,0.9054204222743548,MATH level 4-5 vs 1-2
+28,prealgebra,0.8699499872849029,MATH level 4-5 vs 1-2
+28,precalculus,0.8916744767260232,MATH level 4-5 vs 1-2
