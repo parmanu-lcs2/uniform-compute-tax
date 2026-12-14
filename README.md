@@ -1,7 +1,7 @@
 # The uniform compute tax: reasoning models overspend even on easy questions
 
 Code and data for the PNAS Brief Report *The uniform compute tax: reasoning models overspend even on
-easy questions* (Ayan Sengupta and Tanmoy Chakraborty).
+easy questions* (Ayan Sengupta, Sudipto Ghosh, Samhruth Ananthanarayanan and Tanmoy Chakraborty).
 
 Language models spend roughly the same computation on every token, and reasoning modes write long
 traces even for trivial questions. The paper names this overhead the *uniform compute tax*, measures
@@ -93,7 +93,7 @@ notebooks.
 ```bibtex
 @article{sengupta2026uniform,
   title   = {The uniform compute tax: reasoning models overspend even on easy questions},
-  author  = {Sengupta, Ayan and Chakraborty, Tanmoy},
+  author  = {Sengupta, Ayan and Ghosh, Sudipto and Ananthanarayanan, Samhruth and Chakraborty, Tanmoy},
   journal = {Proceedings of the National Academy of Sciences},
   year    = {2026},
   note    = {Brief Report, under review}
@@ -105,7 +105,7 @@ Code and data:
 ```bibtex
 @software{sengupta2026uniform_code,
   title   = {uniform-compute-tax},
-  author  = {Sengupta, Ayan and Chakraborty, Tanmoy},
+  author  = {Sengupta, Ayan and Ghosh, Sudipto and Ananthanarayanan, Samhruth and Chakraborty, Tanmoy},
   year    = {2026},
   version = {2.0.0},
   url     = {https://github.com/parmanu-lcs2/uniform-compute-tax}

@@ -11,7 +11,7 @@
   "model": "Qwen/Qwen3-8B",
   "args": {
     "model": "qwen3-8b",
-    "out": "/home2/ayan/Downscaling/uct_results",
+    "out": "results",
     "seeds": [
       0,
       1,
